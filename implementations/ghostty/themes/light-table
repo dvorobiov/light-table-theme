@@ -1,0 +1,34 @@
+# Light Table 'default' theme - Ghostty theme file (palette only)
+# Source seed: ../../../seed/palette.yaml
+#
+# Install: drop into ~/.config/ghostty/themes/light-table, then reference
+# from your main ~/.config/ghostty/config with:
+#
+#     theme = light-table
+#
+# This file contains only colour-related directives. Personal prefs (font,
+# padding, behaviour) belong in your main config.
+
+background = #202020
+foreground = #cccccc
+cursor-color = #ffffff
+cursor-text = #202020
+selection-background = #555555
+selection-foreground = #cccccc
+
+palette = 0=#202020
+palette = 1=#ff8888
+palette = 2=#aaeecc
+palette = 3=#ccc88a
+palette = 4=#aaccff
+palette = 5=#ccaaff
+palette = 6=#aadddd
+palette = 7=#cccccc
+palette = 8=#666666
+palette = 9=#ff6666
+palette = 10=#00ff7f
+palette = 11=#e6d77a
+palette = 12=#00bfff
+palette = 13=#ff00ff
+palette = 14=#00ffff
+palette = 15=#ffffff

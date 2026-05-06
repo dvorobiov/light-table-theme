@@ -10,7 +10,7 @@ A port of the Light Table editor's "default" theme to modern developer tools, dr
 
 | Tool | File | Install |
 |---|---|---|
-| **Ghostty** | [`implementations/ghostty/config`](implementations/ghostty/config) | `cp implementations/ghostty/config ~/.config/ghostty/config` (or merge with existing) |
+| **Ghostty** | [`implementations/ghostty/config`](implementations/ghostty/config) (all-in-one) or [`implementations/ghostty/themes/light-table`](implementations/ghostty/themes/light-table) (palette only) | All-in-one: `cp implementations/ghostty/config ~/.config/ghostty/config`. Palette only: `cp implementations/ghostty/themes/light-table ~/.config/ghostty/themes/`, then add `theme = light-table` to your main config |
 | **Zed** | [`implementations/zed/light-table.json`](implementations/zed/light-table.json) | `mkdir -p ~/.config/zed/themes && cp implementations/zed/light-table.json ~/.config/zed/themes/`, then pick "Light Table Default" in Zed's theme selector |
 | **Neovim** | [`implementations/nvim/colors/lighttable.lua`](implementations/nvim/colors/lighttable.lua) | `mkdir -p ~/.config/nvim/colors && cp implementations/nvim/colors/lighttable.lua ~/.config/nvim/colors/`, then `:colorscheme lighttable` |
 
