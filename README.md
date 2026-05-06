@@ -40,3 +40,7 @@ See [`CLAUDE.md`](CLAUDE.md) for the process. The seed is canonical; new impleme
 ## Source
 
 The original Light Table theme: [`LightTable/LightTable/.../themes/default.css`](https://github.com/LightTable/LightTable/blob/develop/deploy/core/css/themes/default.css).
+
+## License
+
+[MIT](LICENSE), matching the upstream Light Table licence. The LICENSE file carries both copyright notices: Kodowa, Inc. & Light Table contributors (2014) for the original theme, and Dmitry Vorobiov (2026) for this port.
