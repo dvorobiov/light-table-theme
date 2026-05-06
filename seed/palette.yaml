@@ -1,0 +1,135 @@
+# Light Table 'default' theme - canonical seed
+# Source: https://github.com/LightTable/LightTable/blob/develop/deploy/core/css/themes/default.css
+# This file is the single source of truth. All implementations derive from these values.
+
+name: light-table-default
+appearance: dark
+description: |
+  Adapted from Chris Granger's Light Table editor (default theme, 2013-2015).
+  Cool-toned pastel palette on a dark slate background, with bright pure-colour
+  brackets that carry expression structure visually for parens-heavy languages.
+
+# --- Base UI surfaces -----------------------------------------------------
+base:
+  background:                "#202020"
+  foreground:                "#cccccc"
+  cursor:                    "#ffffff"
+  cursor_text:               "#202020"
+  selection_background:      "#555555"
+  selection_foreground:      "#cccccc"
+  active_line:               "#303030"
+  border:                    "#666666"
+  border_subtle:             "#3b3f41"
+  panel_background:          "#1a1a1a"
+  popup_background:          "#3b3f41"
+  popup_foreground:          "#cccccc"
+  popup_selected_background: "#616161"
+  popup_selected_foreground: "#f4f4f4"
+
+# --- Syntax tokens --------------------------------------------------------
+# Names follow common semantic conventions used across editor theme schemas.
+# Where a tool needs a token the seed does not name directly, derive from the
+# closest semantic neighbour (e.g. string.escape inherits from string).
+syntax:
+  comment:           "#99aacc"   # muted blue-grey, italic
+  comment_doc:       "#99aacc"
+  string:            "#aadddd"   # pale aqua - the Light Table signature
+  string_escape:     "#ccaaff"   # lavender (atom-adjacent)
+  string_special:    "#aadddd"
+  number:            "#cccccc"   # default text colour - LT does not colour numbers
+  boolean:           "#ccaaff"   # treated as atom
+  null_value:        "#ccaaff"
+  keyword:           "#aaeecc"   # pale mint
+  builtin:           "#aaeecc"
+  qualifier:         "#aaeecc"
+  attribute:         "#aaeecc"
+  preprocessor:      "#aaeecc"
+  meta:              "#aaeecc"
+  operator:          "#aaaaaa"
+  punctuation:       "#aaaaaa"
+  property:          "#aaaaaa"
+  variable:          "#cccccc"
+  variable_special:  "#ccaaff"   # lavender for *vars*, $globals, @instance
+  parameter:         "#cccccc"
+  function:          "#aaccff"   # pale blue
+  function_call:     "#aaccff"
+  type:              "#aaccff"
+  constructor:       "#aaccff"
+  tag:               "#aaccff"
+  label:             "#aaccff"
+  constant:          "#ccaaff"   # lavender - atoms, true/false/nil family
+  symbol:            "#cccccc"
+  link_text:         "#aaccff"
+  link_uri:          "#aadddd"
+  heading:           "#aaccff"
+  emphasis:          "#aaccff"
+  strong:            "#aaccff"
+  regex:             "#aadddd"
+  error_text:        "#ff8888"
+  error_background:  "#773333"
+  warning:           "#e6d77a"
+
+# --- Bracket nesting (rainbow parens) -------------------------------------
+# Light Table's signature: bracket depth cycles through bright pure colours,
+# overlaid on the muted pastel syntax. Use these for any tool that supports
+# bracket-pair colourisation. For nesting deeper than 6, cycle: depth_7 = depth_1.
+brackets:
+  default:               "#aaaaaa"
+  depth_1:               "#00ff00"  # green
+  depth_2:               "#00ff7f"  # spring green
+  depth_3:               "#00ffff"  # cyan
+  depth_4:               "#836fff"  # violet
+  depth_5:               "#ff00ff"  # magenta
+  depth_6:               "#9b30ff"  # purple
+  mismatched_text:       "#ff8888"
+  mismatched_background: "#773333"
+
+# --- ANSI 16-colour palette (terminals) -----------------------------------
+# Light Table is fundamentally cool-toned and has no warm hues in source.
+# Slot 3 (yellow) and slot 11 (bright yellow) are synthesised cool-tinted
+# yellows to fill the ANSI requirement without breaking the aesthetic.
+# Slots 10/13/14 reuse rainbow-bracket pure colours.
+ansi:
+  black:           "#202020"   # = base.background
+  red:             "#ff8888"   # = syntax.error_text
+  green:           "#aaeecc"   # = syntax.keyword
+  yellow:          "#ccc88a"   # SYNTHESISED - no source in seed
+  blue:            "#aaccff"   # = syntax.function
+  magenta:         "#ccaaff"   # = syntax.constant
+  cyan:            "#aadddd"   # = syntax.string
+  white:           "#cccccc"   # = base.foreground
+  bright_black:    "#666666"   # = base.border
+  bright_red:      "#ff6666"
+  bright_green:    "#00ff7f"   # = brackets.depth_2
+  bright_yellow:   "#e6d77a"   # SYNTHESISED
+  bright_blue:     "#00bfff"
+  bright_magenta:  "#ff00ff"   # = brackets.depth_5
+  bright_cyan:     "#00ffff"   # = brackets.depth_3
+  bright_white:    "#ffffff"   # = base.cursor
+
+# --- Diff / VCS tones -----------------------------------------------------
+diff:
+  added_text:        "#aaeecc"
+  added_background:  "#1a3320"
+  removed_text:      "#ff8888"
+  removed_background: "#33191a"
+  modified_text:     "#aaccff"
+  modified_background: "#1a2333"
+
+# --- Diagnostic tones (LSP / linter) --------------------------------------
+diagnostics:
+  error:   "#ff8888"
+  warning: "#e6d77a"
+  info:    "#aaccff"
+  hint:    "#aadddd"
+
+# --- Design notes (read before editing any implementation) ----------------
+notes: |
+  - Background is #202020 (dark slate, not pitch black). Cursor is #ffffff white.
+  - Default text/numbers/variables are #cccccc - low contrast vs background by design.
+  - Syntax tokens are deliberately low-saturation pastels. Structure (brackets) is bright,
+    content is muted. Do not invert that hierarchy.
+  - Comments are italic, blue-grey, set behind the working code.
+  - Source palette has no warm tones. Yellows are synthesised cool-tinted #ccc88a / #e6d77a.
+  - For tools without rainbow-paren support, use brackets.default (#aaaaaa) for all brackets.
+  - For nesting deeper than 6 levels, cycle: depth_7 = depth_1, etc.

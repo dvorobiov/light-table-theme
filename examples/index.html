@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Light Table theme - examples</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/julia.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/clojure.min.js"></script>
+<style>
+:root { color-scheme: dark; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0e0e0e; color: #ddd;
+  margin: 0; padding: 32px 40px; max-width: 1100px;
+}
+h1 { font-weight: 300; margin: 0 0 8px; color: #eee; font-size: 24px; }
+.sub { color: #888; margin-bottom: 28px; font-size: 13px; line-height: 1.5; max-width: 720px; }
+h2 { font-weight: 400; color: #999; margin: 28px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.path { color: #555; font-family: ui-monospace, monospace; font-size: 11px; margin-bottom: 6px; }
+
+/* ===== Light Table 'default' theme adapted for highlight.js ===== */
+pre code.hljs {
+  display: block; overflow-x: auto;
+  background: #202020; color: #cccccc;
+  padding: 16px 20px;
+  font-family: ui-monospace, 'Fira Code', 'SF Mono', Menlo, Monaco, monospace;
+  font-size: 12.5px; line-height: 1.55;
+  border-radius: 4px;
+  border: 1px solid #1f1f1f;
+}
+
+/* comments */
+.hljs-comment, .hljs-quote, .hljs-doctag {
+  color: #99aacc; font-style: italic;
+}
+
+/* keywords, builtins, attributes, meta */
+.hljs-keyword, .hljs-built_in, .hljs-meta, .hljs-attribute,
+.hljs-meta .hljs-keyword, .hljs-formula {
+  color: #aaeecc;
+}
+
+/* strings, regex, templates, link */
+.hljs-string, .hljs-regexp, .hljs-template-tag, .hljs-template-variable,
+.hljs-link, .hljs-meta-string {
+  color: #aadddd;
+}
+
+/* numbers default to text colour, atoms (true/false/null/None) to lavender */
+.hljs-number { color: #cccccc; }
+.hljs-literal, .hljs-symbol { color: #ccaaff; }
+
+/* identifiers / variables stay neutral */
+.hljs-variable, .hljs-subst { color: #cccccc; }
+.hljs-params { color: #cccccc; }
+
+/* function and class titles, types, tags, sections */
+.hljs-title, .hljs-section, .hljs-name, .hljs-tag, .hljs-type,
+.hljs-title.function_, .hljs-title.class_, .hljs-class .hljs-title {
+  color: #aaccff;
+}
+
+/* function bodies should still get keyword colour for inner keywords */
+.hljs-function .hljs-keyword { color: #aaeecc; }
+
+/* properties, attrs, operators, punctuation */
+.hljs-attr, .hljs-property, .hljs-operator, .hljs-punctuation, .hljs-bullet {
+  color: #aaaaaa;
+}
+
+/* CSS-style selectors (rare in our samples but cover for completeness) */
+.hljs-selector-tag, .hljs-selector-id, .hljs-selector-class,
+.hljs-selector-attr, .hljs-selector-pseudo {
+  color: #aaccff;
+}
+
+/* diff and emphasis */
+.hljs-deletion { color: #ff8888; }
+.hljs-addition { color: #aaeecc; }
+.hljs-emphasis { color: #aaccff; font-style: italic; }
+.hljs-strong { color: #aaccff; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Light Table theme</h1>
+<div class="sub">Cool-toned pastel palette on a dark slate background, ported from the Light Table editor's default CodeMirror theme. Same colour seed across Ghostty, Zed, Neovim and any future tool implementations. Below: six languages rendered with the palette.</div>
+
+<h2>Python</h2>
+<div class="path">examples/sample.py</div>
+<pre><code id="src-py" class="language-python"></code></pre>
+
+<h2>Bash</h2>
+<div class="path">examples/sample.sh</div>
+<pre><code id="src-sh" class="language-bash"></code></pre>
+
+<h2>SQL</h2>
+<div class="path">examples/sample.sql</div>
+<pre><code id="src-sql" class="language-sql"></code></pre>
+
+<h2>Rust</h2>
+<div class="path">examples/sample.rs</div>
+<pre><code id="src-rs" class="language-rust"></code></pre>
+
+<h2>Julia</h2>
+<div class="path">examples/sample.jl</div>
+<pre><code id="src-jl" class="language-julia"></code></pre>
+
+<h2>Clojure</h2>
+<div class="path">examples/sample.clj</div>
+<pre><code id="src-clj" class="language-clojure"></code></pre>
+
+<script>
+// Source samples inlined as template literals so the page works opened
+// directly via file:// (no need to run a local server). Mirror these from
+// the corresponding files in examples/ when you change them.
+
+const samples = {
+  'src-py': `"""Estimate booking forecasts using single-exponential smoothing."""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Iterable
+
+ALPHA = 0.3
+SEASONS = 7
+
+
+@dataclass(frozen=True)
+class Forecast:
+    point: float
+    lower: float
+    upper: float
+
+
+def smooth(values: Iterable[float], alpha: float = ALPHA) -> list[float]:
+    """Single-exponential smoothing over a numeric sequence."""
+    out: list[float] = []
+    s = 0.0
+    for i, v in enumerate(values):
+        s = v if i == 0 else alpha * v + (1 - alpha) * s
+        out.append(s)
+    return out
+
+
+def forecast(values: list[float]) -> Forecast | None:
+    if len(values) < SEASONS:
+        return None
+    smoothed = smooth(values)
+    point = smoothed[-1]
+    sigma = math.sqrt(sum((v - point) ** 2 for v in values) / len(values))
+    return Forecast(point=point, lower=point - 1.96 * sigma, upper=point + 1.96 * sigma)
+
+
+if __name__ == "__main__":
+    series = [120, 135, 142, 130, 128, 145, 160, 155, 162, 170]
+    result = forecast(series)
+    if result is not None:
+        print(f"forecast: {result.point:.1f} ({result.lower:.1f} - {result.upper:.1f})")
+`,
+
+  'src-sh': `#!/usr/bin/env bash
+# Watch a directory and run a command on every change.
+set -euo pipefail
+
+usage() {
+    cat <<EOF
+Usage: \$0 <path> <command> [args...]
+  Watches <path> recursively (via fswatch) and runs the command on changes.
+  Clears the screen between runs.
+EOF
+    exit 1
+}
+
+[[ \$# -lt 2 ]] && usage
+
+readonly TARGET="\$1"
+shift
+readonly CMD=("\$@")
+
+if ! command -v fswatch &>/dev/null; then
+    echo "fswatch is required; install via 'brew install fswatch'" >&2
+    exit 2
+fi
+
+echo "watching \$TARGET"
+fswatch -o "\$TARGET" | while read -r _; do
+    printf '\\033[2J\\033[H'
+    if "\${CMD[@]}"; then
+        printf '\\n[ok] %(%H:%M:%S)T\\n' -1
+    else
+        printf '\\n[fail %d] %(%H:%M:%S)T\\n' "\$?" -1 >&2
+    fi
+done
+`,
+
+  'src-sql': `-- Daily booking revenue by carrier and retailer.
+{{ config(
+    materialized='incremental',
+    partition_by={'field': 'booking_dttm', 'data_type': 'timestamp', 'granularity': 'day'},
+    cluster_by=['carrier_code', 'retailer_code'],
+    incremental_strategy='insert_overwrite'
+) }}
+
+with bookings as (
+    select
+        booking_id,
+        booking_dttm,
+        carrier_code,
+        retailer_code,
+        currency_code,
+        gross_amount,
+        commission_amount,
+        cancelled_at
+    from {{ ref('stg_bookings') }}
+    {% if is_incremental() %}
+    where booking_dttm >= (
+        select date_sub(max(booking_dttm), interval 3 day) from {{ this }}
+    )
+    {% endif %}
+),
+
+aggregated as (
+    select
+        date(booking_dttm)                                       as booking_date,
+        carrier_code,
+        retailer_code,
+        currency_code,
+        count(*)                                                 as bookings,
+        countif(cancelled_at is not null)                        as cancellations,
+        sum(gross_amount)                                        as gross_revenue,
+        sum(commission_amount)                                   as commission,
+        safe_divide(sum(commission_amount), nullif(sum(gross_amount), 0)) as take_rate
+    from bookings
+    group by booking_date, carrier_code, retailer_code, currency_code
+)
+
+select * from aggregated
+where bookings > 0
+order by booking_date desc, gross_revenue desc
+`,
+
+  'src-rs': `//! Tiny ring buffer with bounded capacity.
+//!
+//! Pushes evict the oldest element when full and return it to the caller.
+
+use std::collections::VecDeque;
+
+#[derive(Debug)]
+pub struct RingBuffer<T> {
+    inner: VecDeque<T>,
+    capacity: usize,
+}
+
+impl<T> RingBuffer<T> {
+    pub fn new(capacity: usize) -> Self {
+        assert!(capacity > 0, "capacity must be positive");
+        Self {
+            inner: VecDeque::with_capacity(capacity),
+            capacity,
+        }
+    }
+
+    pub fn push(&mut self, value: T) -> Option<T> {
+        let evicted = if self.inner.len() == self.capacity {
+            self.inner.pop_front()
+        } else {
+            None
+        };
+        self.inner.push_back(value);
+        evicted
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = &T> {
+        self.inner.iter()
+    }
+
+    pub fn len(&self) -> usize {
+        self.inner.len()
+    }
+
+    pub fn is_full(&self) -> bool {
+        self.inner.len() == self.capacity
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn evicts_oldest_when_full() {
+        let mut rb = RingBuffer::new(3);
+        for n in 1..=4 {
+            let _ = rb.push(n);
+        }
+        let collected: Vec<_> = rb.iter().copied().collect();
+        assert_eq!(collected, vec![2, 3, 4]);
+    }
+
+    #[test]
+    fn returns_evicted_value() {
+        let mut rb = RingBuffer::new(2);
+        assert_eq!(rb.push("a"), None);
+        assert_eq!(rb.push("b"), None);
+        assert_eq!(rb.push("c"), Some("a"));
+    }
+}
+`,
+
+  'src-jl': `# Solve Ax = b via LU with partial pivoting; iterative fallback via Gauss-Seidel.
+
+using LinearAlgebra
+
+"""
+    solve_lu(A, b)
+
+Return \`x\` such that \`A * x ≈ b\`. Falls back to backslash for singular A.
+"""
+function solve_lu(A::AbstractMatrix{T}, b::AbstractVector{T}) where {T<:Number}
+    n = size(A, 1)
+    @assert size(A, 2) == n "matrix must be square"
+    @assert length(b) == n "dimensions mismatch"
+
+    F = lu(A; check = false)
+    if !issuccess(F)
+        @warn "LU failed; using backslash fallback"
+        return A \\ b
+    end
+    return F \\ b
+end
+
+function gauss_seidel(A::AbstractMatrix, b::AbstractVector;
+                      tol::Real = 1e-8, maxiter::Integer = 1000)
+    x = zeros(eltype(A), length(b))
+    for k in 1:maxiter
+        prev = copy(x)
+        for i in eachindex(b)
+            σ = sum(A[i, j] * x[j] for j in eachindex(b) if j != i; init = 0.0)
+            x[i] = (b[i] - σ) / A[i, i]
+        end
+        if norm(x .- prev) < tol
+            return (x = x, iters = k, converged = true)
+        end
+    end
+    return (x = x, iters = maxiter, converged = false)
+end
+
+const A = [4.0 1.0 2.0;
+           3.0 5.0 1.0;
+           1.0 1.0 3.0]
+const b = [4.0, 7.0, 3.0]
+
+x_direct = solve_lu(A, b)
+result_iter = gauss_seidel(A, b)
+
+println("direct: ", x_direct)
+println("iterative (\$(result_iter.iters) iters, converged=\$(result_iter.converged)): ", result_iter.x)
+`,
+
+  'src-clj': `(ns light-table.demo
+  "Tiny token-bucket rate limiter."
+  (:require [clojure.core.async :as a]))
+
+(def ^:const default-rate 10.0)
+(def ^:dynamic *clock* (fn [] (System/currentTimeMillis)))
+
+(defrecord Bucket [capacity rate tokens last-ts])
+
+(defn make-bucket
+  "Create a full bucket with the given capacity and refill rate (tokens/sec)."
+  [capacity rate]
+  (->Bucket capacity rate capacity (*clock*)))
+
+(defn- refill
+  "Add elapsed-time worth of tokens, capped at capacity."
+  [{:keys [capacity rate tokens last-ts] :as bucket}]
+  (let [now      (*clock*)
+        elapsed  (/ (- now last-ts) 1000.0)
+        refilled (min capacity (+ tokens (* rate elapsed)))]
+    (assoc bucket :tokens refilled :last-ts now)))
+
+(defn try-take!
+  "Atomically consume one token from BUCKET-ATOM. Returns [new-bucket, allowed?]."
+  [bucket-atom]
+  (loop []
+    (let [old (refill @bucket-atom)
+          ok? (>= (:tokens old) 1.0)
+          new (if ok? (update old :tokens dec) old)]
+      (if (compare-and-set! bucket-atom @bucket-atom new)
+        [new ok?]
+        (recur)))))
+
+(comment
+  ;; quick smoke test
+  (let [b (atom (make-bucket 5 default-rate))]
+    (dotimes [_ 7]
+      (let [[_ ok?] (try-take! b)]
+        (println (if ok? "allowed" "denied")))
+      (Thread/sleep 50))))
+`,
+};
+
+for (const [id, code] of Object.entries(samples)) {
+  document.getElementById(id).textContent = code;
+}
+hljs.highlightAll();
+</script>
+
+</body>
+</html>

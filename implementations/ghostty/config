@@ -1,0 +1,76 @@
+# Ghostty config - Light Table 'default' theme port
+# Source seed: ../../seed/palette.yaml
+# Original theme: https://github.com/LightTable/LightTable/blob/develop/deploy/core/css/themes/default.css
+#
+# Install: copy contents into ~/.config/ghostty/config (Ghostty hot-reloads).
+
+# --- Font ---------------------------------------------------------------
+font-family = Fira Code
+font-size = 13
+# Ligatures: switch + to - to disable.
+font-feature = +calt
+font-feature = +liga
+
+# --- Cursor (Light Table used a thin white bar) -------------------------
+cursor-style = bar
+cursor-color = #ffffff
+cursor-text = #202020
+
+# --- Window -------------------------------------------------------------
+background = #202020
+foreground = #cccccc
+selection-background = #555555
+selection-foreground = #cccccc
+
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+window-save-state = always
+
+# --- ANSI palette -------------------------------------------------------
+# Mapping (see seed/palette.yaml for derivations):
+#   0  black           = base.background
+#   1  red             = syntax.error_text
+#   2  green           = syntax.keyword (pale mint)
+#   3  yellow          SYNTHESISED cool yellow (no warm hue in seed)
+#   4  blue            = syntax.function
+#   5  magenta         = syntax.constant (lavender)
+#   6  cyan            = syntax.string (pale aqua)
+#   7  white           = base.foreground
+#   8  bright black    = base.border
+#   9  bright red
+#   10 bright green    = brackets.depth_2
+#   11 bright yellow   SYNTHESISED
+#   12 bright blue
+#   13 bright magenta  = brackets.depth_5
+#   14 bright cyan     = brackets.depth_3
+#   15 bright white    = base.cursor
+
+palette = 0=#202020
+palette = 1=#ff8888
+palette = 2=#aaeecc
+palette = 3=#ccc88a
+palette = 4=#aaccff
+palette = 5=#ccaaff
+palette = 6=#aadddd
+palette = 7=#cccccc
+palette = 8=#666666
+palette = 9=#ff6666
+palette = 10=#00ff7f
+palette = 11=#e6d77a
+palette = 12=#00bfff
+palette = 13=#ff00ff
+palette = 14=#00ffff
+palette = 15=#ffffff
+
+# --- Behaviour ----------------------------------------------------------
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+copy-on-select = false
+confirm-close-surface = false
+clipboard-trim-trailing-spaces = true
+mouse-hide-while-typing = true
+
+# macOS chrome
+macos-titlebar-style = transparent
+macos-option-as-alt = true
